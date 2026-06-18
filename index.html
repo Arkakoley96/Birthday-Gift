@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shreya</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: aqua;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ================= HEADING ================= */
+
+        #Heading {
+            width: 100%;
+            padding: 20px;
+            font-size: 50px;
+            text-align: center;
+            background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReRmsJ0Axm_r3GJbfgc3oq0_-0N03TbtAicQ&s);
+            background-size: cover;
+            background-position: center;
+            color: darkred;
+        }
+
+        /* ================= IMAGE SECTION ================= */
+
+        .img_div {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 10px solid darkred;
+        }
+
+        .h2 {
+            font-size: 45px;
+            text-align: center;
+            color: black;
+        }
+
+        /* ================= PARAGRAPH ================= */
+
+        .paragraph {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+            font-size: 22px;
+            text-align: center;
+            color: rgb(62, 38, 38);
+            line-height: 1.7;
+        }
+
+        .paragraph:hover {
+            background-color: aliceblue;
+            color: brown;
+            font-style: italic;
+            transition: 0.5s;
+            border-radius: 10px;
+        }
+
+        /* ================= GIFT HEADING ================= */
+
+        #heading2 {
+            border: 5px solid black;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 15px 25px;
+            font-size: 40px;
+            text-align: center;
+            background-color: darkgoldenrod;
+            color: darkred;
+            display: block;
+        }
+
+        /* ================= THIRD SECTION ================= */
+
+        #heading3 {
+            text-align: center;
+            color: midnightblue;
+            font-size: 40px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .div3:hover #heading3 {
+            color: darkred;
+            transition: 0.3s;
+        }
+
+        .head3 {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+            font-size: 22px;
+            text-align: center;
+            color: rgb(62, 38, 38);
+        }
+
+        .div3:hover .head3 {
+            color: black;
+            font-style: italic;
+        }
+
+        /* ================= GIFT BOX ================= */
+
+        .gift-container {
+            text-align: center;
+            margin-top: 80px;
+            cursor: pointer;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: auto;
+            transition: transform 0.3s;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05);
+        }
+
+        .box {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, crimson, darkred);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .lid {
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(135deg, red, maroon);
+            position: absolute;
+            top: -60px;
+            left: 0;
+            border-radius: 15px 15px 0 0;
+            transition: transform 2s ease;
+            transform-origin: bottom left;
+        }
+
+        .ribbon-vertical {
+            position: absolute;
+            width: 30px;
+            height: 100%;
+            background: gold;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .ribbon-horizontal {
+            position: absolute;
+            height: 30px;
+            width: 100%;
+            background: gold;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        /* ================= OPEN EFFECT ================= */
+
+        .open .lid {
+            transform: rotate(-40deg) translateY(-20px);
+        }
+
+        .message {
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .open .message {
+            transform: translate(-50%, -50%) scale(2);
+            opacity: 1;
+        }
+
+        .open .box {
+            box-shadow: 0 0 30px gold;
+        }
+
+        #giftText {
+            font-size: 22px;
+            margin-top: 15px;
+            color: darkblue;
+            font-weight: bold;
+        }
+
+        /* ================= TYPING MESSAGE ================= */
+
+        #typingMessage {
+            width: 90%;
+            margin: 30px auto;
+            font-size: 24px;
+            text-align: center;
+            color: darkred;
+            border-right: 3px solid black;
+            overflow: hidden;
+        }
+
+        /* ================= MOBILE SCREEN ================= */
+
+        @media screen and (max-width:768px) {
+
+            #Heading {
+                font-size: 30px;
+                padding: 15px;
+            }
+
+            .img_div {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .img {
+                width: 150px;
+                height: 150px;
+            }
+
+            .h2 {
+                font-size: 28px;
+                text-align: center;
+            }
+
+            .paragraph {
+                width: 95%;
+                font-size: 18px;
+                line-height: 1.6;
+                padding: 15px;
+            }
+
+            #heading2 {
+                width: 90%;
+                font-size: 25px;
+                margin: 80px auto;
+                padding: 10px;
+            }
+
+            .gift-container {
+                margin-top: 15px;
+            }
+
+            .gift-box {
+                width: 170px;
+                height: 170px;
+            }
+
+            #heading3 {
+                font-size: 28px;
+                margin: 10px 0;
+            }
+
+            .head3 {
+                width: 95%;
+                font-size: 18px;
+                padding: 20px;
+            }
+
+            #typingMessage {
+                width: 95%;
+                font-size: 18px;
+                border-right: none;
+                white-space: normal;
+                line-height: 1.5;
+            }
+
+        }
+    </style>
+    </style>
+</head>
+
+<body>
+    <div id="div1">
+        <h1 id="Heading">Happy Birthday, Shreya!</h1>
+        <div class="img_div">
+            <img class="img"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk8dXEV2IUaDrVmUf1gTZcpv0Rii8IAWBEbQ&s"
+                alt="">
+            <h2 class="h2"> <span style="color: brown;">Many Many </span>Happy returns of the day. </h2>
+        </div>
+        <p class="paragraph">Shuvo Jonmodin, Shreya! 🎂🎉💖 Ajker ei bishesh dine tor jonno roilo onek onek shubhechha
+            aar bhalobasha. 🌸✨ Jibon jekhanei niye jak na keno, ami shobshomoy chai tui bhalo thakish, hashi-khushi
+            thakish aar tor shob shopno gulo ek ek kore puron hok. 🌟😊 Tor hashi, tor bhalo mon aar tor shundor
+            byabohar shobshomoy manusher mone ekta alada jayga toiri kore. 🌷🤍 Ajker din ta jeno tor jonno onek anondo,
+            shanti aar oshonkho shundor muhurto niye ashe. 🎈🎊
+        </p>
+    </div>
+
+    <div>
+        <h2 id="heading2">🎁 A Little Surprise Just For You ✨</h2>
+
+        <div class="gift-container" onclick="openGift()">
+            <div class="gift-box">
+                <div class="lid"></div>
+
+                <div class="ribbon-vertical"></div>
+                <div class="ribbon-horizontal"></div>
+
+                <div class="box">
+                    <div class="message">Happy Birthday Shreya 💖</div>
+                </div>
+            </div>
+            <p id="giftText">Click to open your surprise 🎁</p>
+        </div>
+
+    </div>
+    <div class="div3">
+        <h2 id="heading3"> 💌 Before You Go, Read This... 🌸 </h2>
+        <p class="head3">Shreya, jani ami onek vul korechi, ar sei vuler jonno tui amar shathe bondhutto rakhte chash
+            na. Akdom thik koris. 🥺 Onak din to holo, amar proti tor ghrena ta ektu kom kora jay na? Kono din to bondhu
+            chilam, tai aj ei request ta korlam. 🙏 Negative kichu vabish na, toke ager moto ar disturb korbo na. Ami
+            toke bujhte vul korechilam. 💔 Tor jonno chhoto ekta gift baniyechi. 🎁 Gift box-e click kor, khule jabe.
+            Jodi bhalo lage, use koris gift ta. 😊
+
+            🎂💖 Shuvo Jonmodin, Shreya! Ei bishesh dine amar ektai kamona—tor jibon shobshomoy shukh, safollo aar hashi
+            diye bhore thakuk. 🌸✨ Khub bhalo thakish, onek moja kore jonmodin ta kata, aar onek shundor smriti toiri
+            kor. 🥳🎉
+
+        </p>
+
+    </div>
+
+    <p id="typingMessage"></p>
+
+    <audio id="bgMusic" src="a-cheerful-ukulele-waltz.mp3" preload="auto"></audio>
+
+
+
+</body>
+
+<script>
+    const message = "Happy Birthday Shreya 💖 You are truly special and I hope this day brings you endless happiness!";
+    let index = 0;
+    let isOpened = false;
+
+    function openGift() {
+        if (isOpened) return;
+        isOpened = true;
+
+        const box = document.querySelector(".gift-box");
+        const text = document.getElementById("typingMessage");
+        const music = document.getElementById("bgMusic");
+
+        box.classList.add("open");
+
+        // 🎵 play music
+        music.currentTime = 0;
+        music.play();
+
+        // reset typing
+        text.innerHTML = "";
+        index = 0;
+
+        // start typing after animation
+        setTimeout(() => {
+            typeMessage();
+        }, 2000);
+
+        // ⏱ calculate typing duration
+        const typingSpeed = 60;
+        const totalTime = message.length * typingSpeed;
+
+        // redirect after typing ends
+        setTimeout(() => {
+            window.location.href = "Shreya-gift.pdf";
+        }, 2000 + totalTime + 2000);
+    }
+
+    function typeMessage() {
+        const element = document.getElementById("typingMessage");
+
+        function type() {
+            if (index < message.length) {
+                element.innerHTML += message.charAt(index);
+                index++;
+
+                let speed = 60;
+
+                if (message.charAt(index) === "💖" || message.charAt(index) === "!") {
+                    speed = 120;
+                }
+
+                setTimeout(type, speed);
+            }
+        }
+
+        type();
+    }
+</script>
+
+</html>
